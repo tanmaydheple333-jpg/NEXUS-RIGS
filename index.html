@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS RIGS — Precision Custom Gaming PCs & Workstations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            carbon: '#121216',
+            graphite: '#18181E',
+            hairline: '#232329',
+            accent: '#E5A93C',
+            accentHover: '#F0BC5E',
+            crimson: '#FF3B30',
+            muted: '#8E8E98'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0C;
+      color: #F4F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid overlay */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+
+    /* Benchmark bar transition */
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Glass nav */
+    .glass-nav {
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    /* Modal & Drawer transitions */
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent/30 selection:text-white">
+
+  <!-- ===================== STICKY GLASS NAVIGATION ===================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-carbon border border-hairline flex items-center justify-center group-hover:border-accent/60 transition-colors">
+          <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8 22 16 12 22 2 16 2 8 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="12"></line>
+            <line x1="22" y1="8" x2="12" y2="12"></line>
+            <line x1="2" y1="8" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-bold tracking-[0.14em] text-base sm:text-lg text-white">NEXUS<span class="text-accent">.</span>RIGS</span>
+          <span class="block font-mono text-[9px] tracking-[0.22em] text-muted uppercase mt-0.5">Hardware Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#systems" class="hover:text-white transition-colors">Systems</a>
+        <a href="#configurator" class="hover:text-white transition-colors">Configurator</a>
+        <a href="#benchmarks" class="hover:text-white transition-colors">Benchmarks</a>
+        <a href="#craftsmanship" class="hover:text-white transition-colors">Craftsmanship</a>
+        <a href="#support" class="hover:text-white transition-colors">Support</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-carbon hover:bg-graphite border border-hairline hover:border-accent/50 text-sm font-medium text-white transition-all">
+          <svg class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-obsidian font-mono text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-carbon border border-hairline text-zinc-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-obsidian/95 px-4 py-4 space-y-2">
+      <a href="#systems" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-carbon hover:text-white">Systems</a>
+      <a href="#configurator" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-carbon hover:text-white">Configurator</a>
+      <a href="#benchmarks" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-carbon hover:text-white">Benchmarks</a>
+      <a href="#craftsmanship" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-carbon hover:text-white">Craftsmanship</a>
+      <a href="#support" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-carbon hover:text-white">Support</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== EDITORIAL HERO SECTION ===================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-24 pb-0 overflow-hidden bg-obsidian">
+      <!-- Full-Bleed Background Photography -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1800&q=85"
+          alt="NEXUS RIGS Flagship Custom Gaming PC"
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/70"></div>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-carbon/80 border border-hairline backdrop-blur-md mb-7">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+            <span class="font-mono text-[11px] sm:text-xs tracking-[0.18em] text-zinc-300 uppercase">Engineered in India • 2026 Series</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.03] text-white">
+            Precision Built.<br />
+            <span class="text-zinc-400">Unthrottled Power.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed font-light">
+            Hand-assembled custom gaming rigs and creator workstations calibrated for zero thermal throttling, whisper-quiet acoustics, and sustained flagship frame rates.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#systems" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-accent hover:bg-accentHover text-obsidian font-semibold text-sm tracking-wide transition-all shadow-lg shadow-accent/10">
+              Explore Systems
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#configurator" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-carbon/80 hover:bg-graphite border border-hairline hover:border-zinc-500 text-white font-medium text-sm tracking-wide backdrop-blur-md transition-all">
+              Build Custom Rig
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Specs Strip -->
+      <div class="relative z-10 border-t border-hairline bg-obsidian/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+          <div class="py-5 pr-4 lg:px-6 first:pl-0">
+            <p class="font-mono text-xs text-accent tracking-wider uppercase">01 / Validation</p>
+            <p class="text-sm font-medium text-white mt-1">48-Hour Burn-in Test</p>
+          </div>
+          <div class="py-5 pl-4 lg:px-6">
+            <p class="font-mono text-xs text-accent tracking-wider uppercase">02 / Protection</p>
+            <p class="text-sm font-medium text-white mt-1">3-Year Onsite Warranty</p>
+          </div>
+          <div class="py-5 pr-4 lg:px-6">
+            <p class="font-mono text-xs text-accent tracking-wider uppercase">03 / Architecture</p>
+            <p class="text-sm font-medium text-white mt-1">Custom Cable Sleeving</p>
+          </div>
+          <div class="py-5 pl-4 lg:px-6">
+            <p class="font-mono text-xs text-accent tracking-wider uppercase">04 / Firmware</p>
+            <p class="text-sm font-medium text-white mt-1">Zero Bloatware OS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED PRE-BUILT RIGS ===================== -->
+    <section id="systems" class="py-24 sm:py-32 bg-obsidian bg-grid border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Production Lineup</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Signature Systems</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="filter-tabs" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-carbon border border-hairline">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-obsidian">All</button>
+            <button data-filter="esports" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white">Esports 1440p</button>
+            <button data-filter="ultra" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white">4K Ultra</button>
+            <button data-filter="creator" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white">Creator Pro</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="systems-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE CUSTOM PC BUILDER ===================== -->
+    <section id="configurator" class="py-24 sm:py-32 bg-carbon border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Interactive Configurator</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Architect Your Rig</h2>
+          <p class="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Select verified, compatibility-locked hardware. Real-time wattage, recommended PSU headroom, and performance index update instantaneously.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Component Pickers -->
+          <div class="lg:col-span-8 space-y-6 reveal">
+            <!-- CPU -->
+            <div class="p-5 sm:p-6 rounded-xl bg-obsidian border border-hairline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-400">01 / Processor (CPU)</span>
+                <span id="selected-cpu-label" class="font-mono text-xs text-accent">AMD Ryzen 7 9800X3D</span>
+              </div>
+              <div id="cpu-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- GPU -->
+            <div class="p-5 sm:p-6 rounded-xl bg-obsidian border border-hairline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-400">02 / Graphics Card (GPU)</span>
+                <span id="selected-gpu-label" class="font-mono text-xs text-accent">RTX 5080 16GB</span>
+              </div>
+              <div id="gpu-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- RAM -->
+            <div class="p-5 sm:p-6 rounded-xl bg-obsidian border border-hairline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-400">03 / Memory (DDR5 RAM)</span>
+                <span id="selected-ram-label" class="font-mono text-xs text-accent">32GB DDR5-6000</span>
+              </div>
+              <div id="ram-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Storage -->
+            <div class="p-5 sm:p-6 rounded-xl bg-obsidian border border-hairline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-400">04 / Storage (NVMe Gen4/5)</span>
+                <span id="selected-ssd-label" class="font-mono text-xs text-accent">2TB NVMe Gen4</span>
+              </div>
+              <div id="ssd-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Cooling & Chassis -->
+            <div class="p-5 sm:p-6 rounded-xl bg-obsidian border border-hairline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-400">05 / Cooling & Chassis</span>
+                <span id="selected-case-label" class="font-mono text-xs text-accent">360mm AIO • Airflow</span>
+              </div>
+              <div id="case-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live Summary Panel -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24 reveal">
+            <div class="rounded-xl bg-obsidian border border-hairline overflow-hidden">
+              <div class="relative h-48 overflow-hidden bg-graphite">
+                <img
+                  src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80"
+                  alt="Custom Hardware Build Preview"
+                  class="w-full h-full object-cover opacity-85"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Custom Spec Sheet</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10px] text-emerald-400">COMPATIBLE</span>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-5">
+                <!-- Wattage & PSU -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3 rounded-lg bg-carbon border border-hairline">
+                    <span class="block font-mono text-[10px] text-muted uppercase">Est. Load</span>
+                    <span id="calc-wattage" class="font-mono text-lg font-semibold text-white">585W</span>
+                  </div>
+                  <div class="p-3 rounded-lg bg-carbon border border-hairline">
+                    <span class="block font-mono text-[10px] text-muted uppercase">Rec. PSU</span>
+                    <span id="calc-psu" class="font-mono text-lg font-semibold text-accent">850W 80+G</span>
+                  </div>
+                </div>
+
+                <!-- Performance Bars -->
+                <div class="space-y-3 pt-1">
+                  <div>
+                    <div class="flex justify-between font-mono text-xs mb-1.5">
+                      <span class="text-zinc-400">1440p Gaming Index</span>
+                      <span id="perf-1440p-val" class="text-white">94%</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-carbon overflow-hidden">
+                      <div id="perf-1440p-bar" class="bar-fill h-full bg-accent rounded-full" style="width: 94%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-mono text-xs mb-1.5">
+                      <span class="text-zinc-400">4K Ultra Index</span>
+                      <span id="perf-4k-val" class="text-white">86%</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-carbon overflow-hidden">
+                      <div id="perf-4k-bar" class="bar-fill h-full bg-zinc-200 rounded-full" style="width: 86%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-t border-hairline pt-5 flex items-baseline justify-between">
+                  <div>
+                    <span class="block font-mono text-[10px] text-muted uppercase">Total Build Price</span>
+                    <span class="text-[11px] text-zinc-500">Incl. assembly & 3Y warranty</span>
+                  </div>
+                  <span id="calc-price" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">₹2,48,000</span>
+                </div>
+
+                <button id="add-custom-btn" class="w-full py-3.5 rounded-lg bg-accent hover:bg-accentHover text-obsidian font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+                  Add Custom Build to Cart
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PERFORMANCE BENCHMARKS ===================== -->
+    <section id="benchmarks" class="py-24 sm:py-32 bg-obsidian border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Lab Verified Telemetry</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Real-World Benchmarks</h2>
+          </div>
+
+          <!-- Resolution Toggle -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-carbon border border-hairline self-start lg:self-auto">
+            <button data-res="1440p" class="res-btn px-4 py-2 rounded-lg font-mono text-xs font-medium transition-all bg-accent text-obsidian">1440p ULTRA</button>
+            <button data-res="4k" class="res-btn px-4 py-2 rounded-lg font-mono text-xs font-medium transition-all text-zinc-400 hover:text-white">4K ULTRA</button>
+          </div>
+        </div>
+
+        <!-- Game Selector Tabs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 reveal" id="game-tabs">
+          <button data-game="cyberpunk" class="game-tab active p-4 rounded-xl border border-accent bg-carbon text-left transition-all">
+            <span class="block font-mono text-[10px] text-accent uppercase tracking-widest">Ray Tracing</span>
+            <span class="block font-display font-semibold text-white mt-1">Cyberpunk 2077</span>
+          </button>
+          <button data-game="valorant" class="game-tab p-4 rounded-xl border border-hairline bg-carbon/50 hover:border-zinc-600 text-left transition-all">
+            <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">Competitive</span>
+            <span class="block font-display font-semibold text-white mt-1">Valorant</span>
+          </button>
+          <button data-game="wukong" class="game-tab p-4 rounded-xl border border-hairline bg-carbon/50 hover:border-zinc-600 text-left transition-all">
+            <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">Unreal Engine 5</span>
+            <span class="block font-display font-semibold text-white mt-1">Black Myth: Wukong</span>
+          </button>
+          <button data-game="forza" class="game-tab p-4 rounded-xl border border-hairline bg-carbon/50 hover:border-zinc-600 text-left transition-all">
+            <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">Open World</span>
+            <span class="block font-display font-semibold text-white mt-1">Forza Horizon 5</span>
+          </button>
+        </div>
+
+        <!-- Bars Container -->
+        <div class="p-6 sm:p-10 rounded-2xl bg-carbon border border-hairline reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-6 mb-6 border-b border-hairline">
+            <div>
+              <h3 id="bench-title" class="font-display text-xl font-semibold text-white">Cyberpunk 2077 — 1440p Ultra</h3>
+              <p class="font-mono text-xs text-muted mt-1">Average FPS • DLSS Quality / Frame Gen Off • 24°C Ambient Chamber</p>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-obsidian border border-hairline text-zinc-400">NEXUS LABS 2026</span>
+          </div>
+
+          <div id="bench-bars" class="space-y-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENGINEERING & CRAFTSMANSHIP GRID ===================== -->
+    <section id="craftsmanship" class="py-24 sm:py-32 bg-carbon border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Boutique Assembly</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Built Like an Instrument</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+          <!-- Card 1 Large -->
+          <div class="md:col-span-7 group relative rounded-2xl overflow-hidden border border-hairline bg-obsidian min-h-[340px]">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+              alt="Precision Motherboard Assembly"
+              class="w-full h-full object-cover img-zoom opacity-70"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <span class="font-mono text-[11px] text-accent uppercase tracking-widest">01 / Signal & Power</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-1">Hand-Routed Custom Cable Sleeving</h3>
+              <p class="text-sm text-zinc-300 mt-2 max-w-lg">Every harness is comb-aligned, tension-checked, and routed behind the motherboard tray for unobstructed laminar airflow.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="md:col-span-5 group relative rounded-2xl overflow-hidden border border-hairline bg-obsidian min-h-[340px]">
+            <img
+              src="https://images.unsplash.com/photo-1555618254-84e2cf498b01?auto=format&fit=crop&w=1200&q=80"
+              alt="GPU Thermal Testing"
+              class="w-full h-full object-cover img-zoom opacity-70"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <span class="font-mono text-[11px] text-accent uppercase tracking-widest">02 / Validation</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-1">48-Hour Thermal Soak</h3>
+              <p class="text-sm text-zinc-300 mt-2">Dual-loop CPU/GPU stress profiling with verified fan curves before your rig ever sees a shipping crate.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="md:col-span-5 group relative rounded-2xl overflow-hidden border border-hairline bg-obsidian min-h-[300px]">
+            <img
+              src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80"
+              alt="Clean OS Setup"
+              class="w-full h-full object-cover img-zoom opacity-70"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <span class="font-mono text-[11px] text-accent uppercase tracking-widest">03 / Firmware</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Clean OS & BIOS Tuning</h3>
+              <p class="text-sm text-zinc-300 mt-2">Latest microcode, EXPO/XMP profiles locked, Resizable BAR enabled, and zero pre-installed adware.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="md:col-span-7 group relative rounded-2xl overflow-hidden border border-hairline bg-obsidian min-h-[300px]">
+            <img
+              src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
+              alt="Esports Ready Packaging"
+              class="w-full h-full object-cover img-zoom opacity-70"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <span class="font-mono text-[11px] text-accent uppercase tracking-widest">04 / Logistics</span>
+              <h3 class="font-display text-xl font-bold text-white mt-1">Instapak Shock-Proof Transit</h3>
+              <p class="text-sm text-zinc-300 mt-2 max-w-lg">Expanding internal foam braces your graphics card and tower cooler, shipped fully insured in double-walled wooden-reinforced cartons pan-India.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VERIFIED REVIEWS ===================== -->
+    <section class="py-24 bg-obsidian border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Verified Owners</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Client Dispatches</h2>
+          </div>
+          <p class="font-mono text-xs text-zinc-400">4.9 / 5.0 AVERAGE ACROSS 1,400+ BUILDS</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <article class="p-6 rounded-xl bg-carbon border border-hairline flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-accent text-sm mb-4">★★★★★</div>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                "Thermals on my APEX 5080 rig are unreal. Cyberpunk runs locked at 1440p with path tracing while the chassis stays quieter than my old laptop."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-white">Rohan Kulkarni</p>
+                <p class="font-mono text-[11px] text-muted">Pune • APEX-04 ULTRA</p>
+              </div>
+              <span class="font-mono text-[10px] text-emerald-400 uppercase">Verified</span>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-xl bg-carbon border border-hairline flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-accent text-sm mb-4">★★★★★</div>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                "Zero bloatware, BIOS already tuned for my DDR5 kit, and cable management that actually looks architectural. Best hardware investment for our VFX studio."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-white">Ananya Nair</p>
+                <p class="font-mono text-[11px] text-muted">Bengaluru • MONOLITH CREATOR</p>
+              </div>
+              <span class="font-mono text-[10px] text-emerald-400 uppercase">Verified</span>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-xl bg-carbon border border-hairline flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-accent text-sm mb-4">★★★★★</div>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                "Arrived in Delhi completely intact thanks to the internal Instapak brace. Plugged it in, signed into Steam, and hit 500+ FPS in Valorant immediately."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-white">Siddharth Verma</p>
+                <p class="font-mono text-[11px] text-muted">New Delhi • VECTRA ESPORTS</p>
+              </div>
+              <span class="font-mono text-[10px] text-emerald-400 uppercase">Verified</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT / CONSULTATION ===================== -->
+    <section id="support" class="py-24 bg-carbon border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-3">Engineering Support</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Request a Custom Consultation</h2>
+            <p class="mt-4 text-sm text-zinc-400 leading-relaxed">
+              Building a multi-GPU AI workstation, silent audio production rig, or tournament esports lab? Talk directly with a lead systems engineer.
+            </p>
+            <div class="mt-8 space-y-4 font-mono text-xs text-zinc-300">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-obsidian border border-hairline flex items-center justify-center text-accent">@</span>
+                <span>engineering@nexusrigs.in</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-obsidian border border-hairline flex items-center justify-center text-accent">⌘</span>
+                <span>Studio Lab: Pune, Maharashtra, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="consult-form" class="p-6 sm:p-8 rounded-2xl bg-obsidian border border-hairline space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-2">Full Name</label>
+                  <input type="text" required placeholder="Aarav Mehta" class="w-full px-4 py-3 rounded-lg bg-carbon border border-hairline focus:border-accent focus:outline-none text-sm text-white placeholder-zinc-600" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-2">Email Address</label>
+                  <input type="email" required placeholder="aarav@studio.com" class="w-full px-4 py-3 rounded-lg bg-carbon border border-hairline focus:border-accent focus:outline-none text-sm text-white placeholder-zinc-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-2">Primary Workload</label>
+                  <select class="w-full px-4 py-3 rounded-lg bg-carbon border border-hairline focus:border-accent focus:outline-none text-sm text-white">
+                    <option>Competitive Esports / Gaming</option>
+                    <option>4K AAA Gaming & Streaming</option>
+                    <option>3D Rendering / Unreal Engine</option>
+                    <option>AI / Deep Learning Workstation</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-2">Target Budget (INR)</label>
+                  <input type="text" placeholder="₹1,80,000 - ₹3,00,000" class="w-full px-4 py-3 rounded-lg bg-carbon border border-hairline focus:border-accent focus:outline-none text-sm text-white placeholder-zinc-600" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-2">Build Requirements</label>
+                <textarea rows="3" required placeholder="Tell us about your monitor resolution, preferred chassis size, or acoustic targets..." class="w-full px-4 py-3 rounded-lg bg-carbon border border-hairline focus:border-accent focus:outline-none text-sm text-white placeholder-zinc-600 resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-accent hover:bg-accentHover text-obsidian font-semibold text-sm tracking-wide transition-all">
+                Submit Engineering Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-obsidian border-t border-hairline pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-hairline">
+        <div class="md:col-span-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-carbon border border-hairline flex items-center justify-center">
+              <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8 22 16 12 22 2 16 2 8 12 2"></polygon>
+              </svg>
+            </div>
+            <span class="font-display font-bold tracking-[0.14em] text-white">NEXUS<span class="text-accent">.</span>RIGS</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed max-w-xs">
+            Architectural custom gaming PCs and performance workstations engineered for relentless thermal stability and acoustic refinement.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-white mb-4">Systems</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><a href="#systems" class="hover:text-white transition-colors">Esports 1440p</a></li>
+            <li><a href="#systems" class="hover:text-white transition-colors">4K Ultra Flagships</a></li>
+            <li><a href="#systems" class="hover:text-white transition-colors">Creator Pro</a></li>
+            <li><a href="#configurator" class="hover:text-white transition-colors">Custom Builder</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-white mb-4">Support</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><a href="#benchmarks" class="hover:text-white transition-colors">Lab Benchmarks</a></li>
+            <li><a href="#craftsmanship" class="hover:text-white transition-colors">Testing Protocol</a></li>
+            <li><a href="#support" class="hover:text-white transition-colors">3-Year Onsite Warranty</a></li>
+            <li><a href="#support" class="hover:text-white transition-colors">Book Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-white mb-4">Studio Credits</h4>
+          <div class="p-4 rounded-xl bg-carbon border border-hairline space-y-1.5">
+            <p class="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">Developed by</p>
+            <p class="text-sm font-semibold text-white">The Next Gen Web Developing</p>
+            <p class="font-mono text-[11px] text-zinc-400 uppercase tracking-wider pt-2">Developer</p>
+            <p class="text-sm font-semibold text-accent">Tanmay Prabhakar Dheple</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 NEXUS RIGS Hardware Studio. All rights reserved.</p>
+        <p class="font-mono text-[11px]">Developed by: The Next Gen Web Developing • Tanmay Prabhakar Dheple</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SPECS MODAL ===================== -->
+  <div id="specs-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-carbon border border-hairline overflow-hidden shadow-2xl">
+      <button id="close-modal-btn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-lg bg-obsidian/80 border border-hairline text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE-OVER CART DRAWER ===================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-[80] hidden bg-black/70 backdrop-blur-sm">
+    <div id="cart-panel" class="drawer-panel translate-x-full absolute top-0 right-0 h-full w-full max-w-md bg-obsidian border-l border-hairline flex flex-col">
+      <div class="p-6 border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Your Hardware Cart</h3>
+          <p class="font-mono text-[11px] text-muted">Free insured pan-India shipping</p>
+        </div>
+        <button id="close-cart-btn" class="w-9 h-9 rounded-lg bg-carbon border border-hairline text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="p-6 border-t border-hairline bg-carbon space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs text-zinc-400 uppercase">Estimated Subtotal</span>
+          <span id="cart-subtotal" class="font-display text-2xl font-bold text-white">₹0</span>
+        </div>
+        <button id="checkout-btn" class="w-full py-3.5 rounded-lg bg-accent hover:bg-accentHover text-obsidian font-semibold text-sm tracking-wide transition-all">
+          Request Order Confirmation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 z-[90] px-5 py-3 rounded-xl bg-carbon border border-accent/50 shadow-2xl flex items-center gap-3 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
+    <span id="toast-msg" class="text-sm font-medium text-white">Added to cart</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ---------- Data: Pre-Built Systems ----------
+    const SYSTEMS = [
+      {
+        id: 'vectra-e1',
+        name: 'VECTRA-E1 ESPORTS',
+        category: 'esports',
+        tag: 'Esports 1440p',
+        price: 134999,
+        fpsBadge: '480+ FPS VALORANT',
+        img: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'AMD Ryzen 5 9600X (6C/12T)',
+          gpu: 'NVIDIA RTX 5060 Ti 16GB',
+          ram: '32GB DDR5-6000 CL30',
+          ssd: '1TB NVMe Gen4 SSD',
+          cooling: 'Dual-Tower Air Cooler',
+          psu: '650W 80+ Gold Modular'
+        }
+      },
+      {
+        id: 'striker-1440',
+        name: 'STRIKER-X PRO',
+        category: 'esports',
+        tag: 'Esports 1440p',
+        price: 179999,
+        fpsBadge: '240+ FPS APEX',
+        img: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'AMD Ryzen 7 9800X3D (8C/16T)',
+          gpu: 'NVIDIA RTX 5070 12GB',
+          ram: '32GB DDR5-6000 CL30',
+          ssd: '2TB NVMe Gen4 SSD',
+          cooling: '240mm Liquid AIO',
+          psu: '750W 80+ Gold ATX 3.1'
+        }
+      },
+      {
+        id: 'apex-5080',
+        name: 'APEX-04 ULTRA',
+        category: 'ultra',
+        tag: '4K Ultra',
+        price: 259999,
+        fpsBadge: '120+ FPS 4K ULTRA',
+        img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'AMD Ryzen 7 9800X3D (8C/16T)',
+          gpu: 'NVIDIA RTX 5080 16GB GDDR7',
+          ram: '32GB DDR5-6400 CL32',
+          ssd: '2TB NVMe Gen4 Pro',
+          cooling: '360mm Silent Liquid AIO',
+          psu: '850W 80+ Gold ATX 3.1'
+        }
+      },
+      {
+        id: 'obsidian-5090',
+        name: 'OBSIDIAN FLAGSHIP',
+        category: 'ultra',
+        tag: '4K Ultra',
+        price: 449999,
+        fpsBadge: '165+ FPS 4K PATH TRACING',
+        img: 'https://images.unsplash.com/photo-1555618254-84e2cf498b01?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'AMD Ryzen 9 9950X3D (16C/32T)',
+          gpu: 'NVIDIA RTX 5090 32GB GDDR7',
+          ram: '64GB DDR5-6400 Expo',
+          ssd: '4TB NVMe Gen5 SSD',
+          cooling: '360mm Copper-Block AIO',
+          psu: '1200W 80+ Platinum ATX 3.1'
+        }
+      },
+      {
+        id: 'monolith-studio',
+        name: 'MONOLITH CREATOR',
+        category: 'creator',
+        tag: 'Creator Pro',
+        price: 289999,
+        fpsBadge: 'VFX & 8K EDIT READY',
+        img: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'Intel Core Ultra 9 285K (24C)',
+          gpu: 'NVIDIA RTX 5080 16GB Studio',
+          ram: '64GB DDR5-6000 ECC-Class',
+          ssd: '4TB NVMe Gen4 RAID-Ready',
+          cooling: '360mm Quiet Airflow AIO',
+          psu: '1000W 80+ Gold ATX 3.1'
+        }
+      },
+      {
+        id: 'kinetics-dev',
+        name: 'KINETICS AI NODE',
+        category: 'creator',
+        tag: 'Creator Pro',
+        price: 369999,
+        fpsBadge: 'LLM & RENDER NODE',
+        img: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1200&q=80',
+        specs: {
+          cpu: 'AMD Ryzen 9 9950X (16C/32T)',
+          gpu: 'NVIDIA RTX 5090 32GB',
+          ram: '96GB DDR5-6000',
+          ssd: '4TB NVMe Gen5 Workstation',
+          cooling: 'Acoustic-Damped 360mm AIO',
+          psu: '1200W 80+ Platinum'
+        }
+      }
+    ];
+
+    // ---------- Data: Configurator Options ----------
+    const CONFIG_DATA = {
+      cpu: [
+        { id: 'r5-9600x', label: 'Ryzen 5 9600X', sub: '6C / 12T • 5.4GHz', price: 24000, watts: 85, p1440: 22, p4k: 18 },
+        { id: 'r7-9800x3d', label: 'Ryzen 7 9800X3D', sub: '8C / 3D V-Cache', price: 48000, watts: 120, p1440: 32, p4k: 26 },
+        { id: 'r9-9950x3d', label: 'Ryzen 9 9950X3D', sub: '16C / 32T Flagship', price: 69000, watts: 170, p1440: 34, p4k: 30 }
+      ],
+      gpu: [
+        { id: 'rtx-5070', label: 'RTX 5070 12GB', sub: '1440p Sweet Spot', price: 58000, watts: 250, p1440: 36, p4k: 26 },
+        { id: 'rtx-5080', label: 'RTX 5080 16GB', sub: '4K Performance', price: 112000, watts: 360, p1440: 48, p4k: 44 },
+        { id: 'rtx-5090', label: 'RTX 5090 32GB', sub: 'Unthrottled Flagship', price: 215000, watts: 520, p1440: 55, p4k: 58 }
+      ],
+      ram: [
+        { id: '32-ddr5', label: '32GB DDR5-6000', sub: 'CL30 Dual Channel', price: 12000, watts: 15, p1440: 8, p4k: 6 },
+        { id: '64-ddr5', label: '64GB DDR5-6400', sub: 'CL32 Creator Kit', price: 23000, watts: 20, p1440: 10, p4k: 9 },
+        { id: '96-ddr5', label: '96GB DDR5-6000', sub: 'Workstation Spec', price: 36000, watts: 25, p1440: 10, p4k: 10 }
+      ],
+      ssd: [
+        { id: '1tb-g4', label: '1TB NVMe Gen4', sub: '7,000 MB/s Read', price: 8500, watts: 8, p1440: 2, p4k: 2 },
+        { id: '2tb-g4', label: '2TB NVMe Gen4', sub: '7,400 MB/s Pro', price: 15500, watts: 10, p1440: 3, p4k: 3 },
+        { id: '4tb-g5', label: '4TB NVMe Gen5', sub: '14,000 MB/s Flagship', price: 34000, watts: 14, p1440: 4, p4k: 4 }
+      ],
+      case: [
+        { id: 'air-compact', label: 'Dual-Tower Air', sub: 'Compact Mesh Chassis', price: 14000, watts: 15, p1440: 0, p4k: 0 },
+        { id: 'aio-360', label: '360mm Liquid AIO', sub: 'Anodized Airflow Tower', price: 24500, watts: 25, p1440: 1, p4k: 1 },
+        { id: 'custom-loop', label: 'Flagship Silent AIO', sub: 'Tempered Glass Showcase', price: 34000, watts: 35, p1440: 2, p4k: 2 }
+      ]
+    };
+
+    const BASE_BUILD_FEE = 36000; // Motherboard + PSU + Assembly + 3Y Warranty
+
+    let selectedConfig = {
+      cpu: CONFIG_DATA.cpu[1],
+      gpu: CONFIG_DATA.gpu[1],
+      ram: CONFIG_DATA.ram[0],
+      ssd: CONFIG_DATA.ssd[1],
+      case: CONFIG_DATA.case[1]
+    };
+
+    // ---------- Data: Benchmarks ----------
+    const BENCHMARKS = {
+      cyberpunk: {
+        name: 'Cyberpunk 2077',
+        '1440p': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 88, max: 220 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 124, max: 220 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 162, max: 220 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 205, max: 220 }
+        ],
+        '4k': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 46, max: 140 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 68, max: 140 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 96, max: 140 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 128, max: 140 }
+        ]
+      },
+      valorant: {
+        name: 'Valorant',
+        '1440p': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 480, max: 820 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 640, max: 820 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 720, max: 820 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 790, max: 820 }
+        ],
+        '4k': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 310, max: 650 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 440, max: 650 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 540, max: 650 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 615, max: 650 }
+        ]
+      },
+      wukong: {
+        name: 'Black Myth: Wukong',
+        '1440p': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 72, max: 185 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 105, max: 185 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 142, max: 185 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 174, max: 185 }
+        ],
+        '4k': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 38, max: 120 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 59, max: 120 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 84, max: 120 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 112, max: 120 }
+        ]
+      },
+      forza: {
+        name: 'Forza Horizon 5',
+        '1440p': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 142, max: 280 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 185, max: 280 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 230, max: 280 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 268, max: 280 }
+        ],
+        '4k': [
+          { tier: 'VECTRA-E1 (RTX 5060 Ti)', fps: 88, max: 200 },
+          { tier: 'STRIKER-X (RTX 5070)', fps: 118, max: 200 },
+          { tier: 'APEX-04 (RTX 5080)', fps: 158, max: 200 },
+          { tier: 'OBSIDIAN (RTX 5090)', fps: 190, max: 200 }
+        ]
+      }
+    };
+
+    let currentGame = 'cyberpunk';
+    let currentRes = '1440p';
+    let cart = [];
+
+    // Format INR
+    const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // ---------- Render Systems Grid ----------
+    function renderSystems(filter = 'all') {
+      const grid = document.getElementById('systems-grid');
+      const filtered = filter === 'all' ? SYSTEMS : SYSTEMS.filter(s => s.category === filter);
+
+      grid.innerHTML = filtered.map(sys => `
+        <article class="group rounded-2xl bg-carbon border border-hairline hover:border-zinc-600 overflow-hidden flex flex-col transition-all duration-300">
+          <div class="relative h-56 overflow-hidden bg-obsidian">
+            <img src="${sys.img}" alt="${sys.name}" class="w-full h-full object-cover img-zoom" />
+            <div class="absolute inset-0 bg-gradient-to-t from-carbon via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md border border-hairline font-mono text-[10px] tracking-wider uppercase text-zinc-200">${sys.tag}</span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-accent text-obsidian font-mono text-[10px] font-bold tracking-wider">${sys.fpsBadge}</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold text-white tracking-tight">${sys.name}</h3>
+            <ul class="mt-4 space-y-1.5 font-mono text-[11px] text-zinc-400">
+              <li class="truncate"><span class="text-zinc-600">CPU:</span> ${sys.specs.cpu}</li>
+              <li class="truncate"><span class="text-zinc-600">GPU:</span> ${sys.specs.gpu}</li>
+              <li class="truncate"><span class="text-zinc-600">RAM:</span> ${sys.specs.ram}</li>
+              <li class="truncate"><span class="text-zinc-600">SSD:</span> ${sys.specs.ssd}</li>
+            </ul>
+
+            <div class="mt-auto pt-6 border-t border-hairline flex items-center justify-between gap-3">
+              <div>
+                <span class="block font-mono text-[10px] text-muted uppercase">Starting at</span>
+                <span class="font-display text-xl font-bold text-white">${formatINR(sys.price)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openSpecsModal('${sys.id}')" class="px-3 py-2 rounded-lg bg-obsidian hover:bg-graphite border border-hairline text-xs font-medium text-zinc-300 hover:text-white transition-colors">Specs</button>
+                <button onclick="addToCart('${sys.id}', '${sys.name}', ${sys.price}, '${sys.img}')" class="px-3.5 py-2 rounded-lg bg-accent hover:bg-accentHover text-obsidian text-xs font-semibold transition-colors">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter button events
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-obsidian');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-white', 'text-obsidian');
+        btn.classList.remove('text-zinc-400');
+        renderSystems(btn.dataset.filter);
+      });
+    });
+
+    // ---------- Specs Modal ----------
+    function openSpecsModal(id) {
+      const sys = SYSTEMS.find(s => s.id === id);
+      if (!sys) return;
+      const modal = document.getElementById('specs-modal');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="h-56 relative bg-obsidian">
+          <img src="${sys.img}" alt="${sys.name}" class="w-full h-full object-cover opacity-80" />
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6">
+            <span class="font-mono text-[10px] text-accent uppercase tracking-widest">${sys.tag}</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${sys.name}</h3>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Processor</span><span class="text-white mt-0.5 block">${sys.specs.cpu}</span></div>
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Graphics</span><span class="text-white mt-0.5 block">${sys.specs.gpu}</span></div>
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Memory</span><span class="text-white mt-0.5 block">${sys.specs.ram}</span></div>
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Storage</span><span class="text-white mt-0.5 block">${sys.specs.ssd}</span></div>
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Cooling</span><span class="text-white mt-0.5 block">${sys.specs.cooling}</span></div>
+            <div class="p-3 rounded-lg bg-obsidian border border-hairline"><span class="text-muted block text-[10px] uppercase">Power Supply</span><span class="text-white mt-0.5 block">${sys.specs.psu}</span></div>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="font-display text-2xl font-bold text-white">${formatINR(sys.price)}</span>
+            <button onclick="addToCart('${sys.id}', '${sys.name}', ${sys.price}, '${sys.img}'); closeSpecsModal();" class="px-6 py-3 rounded-lg bg-accent hover:bg-accentHover text-obsidian font-semibold text-sm">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeSpecsModal() {
+      const modal = document.getElementById('specs-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('close-modal-btn').addEventListener('click', closeSpecsModal);
+    document.getElementById('specs-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'specs-modal') closeSpecsModal();
+    });
+
+    // ---------- Custom Configurator ----------
+    function renderConfigGroup(key) {
+      const container = document.getElementById(`${key}-options`);
+      container.innerHTML = CONFIG_DATA[key].map(opt => {
+        const isSelected = selectedConfig[key].id === opt.id;
+        return `
+          <button onclick="selectConfigOption('${key}', '${opt.id}')" class="p-3.5 rounded-xl border text-left transition-all ${
+            isSelected
+              ? 'border-accent bg-accent/10'
+              : 'border-hairline bg-carbon hover:border-zinc-600'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold ${isSelected ? 'text-white' : 'text-zinc-200'}">${opt.label}</span>
+              <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-accent' : 'bg-zinc-700'}"></span>
+            </div>
+            <p class="font-mono text-[10px] text-zinc-400 mt-1">${opt.sub}</p>
+            <p class="font-mono text-[11px] ${isSelected ? 'text-accent' : 'text-zinc-300'} mt-2">${formatINR(opt.price)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectConfigOption(key, id) {
+      selectedConfig[key] = CONFIG_DATA[key].find(o => o.id === id);
+      renderConfigGroup(key);
+      updateConfigSummary();
+    }
+
+    function updateConfigSummary() {
+      const items = Object.values(selectedConfig);
+      const totalPrice = items.reduce((sum, i) => sum + i.price, BASE_BUILD_FEE);
+      const totalWatts = items.reduce((sum, i) => sum + i.watts, 60);
+      const recPsu = totalWatts > 700 ? '1200W 80+P' : totalWatts > 560 ? '850W 80+G' : '750W 80+G';
+
+      const p1440 = Math.min(99, items.reduce((sum, i) => sum + i.p1440, 0));
+      const p4k = Math.min(99, items.reduce((sum, i) => sum + i.p4k, 0));
+
+      document.getElementById('selected-cpu-label').textContent = selectedConfig.cpu.label;
+      document.getElementById('selected-gpu-label').textContent = selectedConfig.gpu.label;
+      document.getElementById('selected-ram-label').textContent = selectedConfig.ram.label;
+      document.getElementById('selected-ssd-label').textContent = selectedConfig.ssd.label;
+      document.getElementById('selected-case-label').textContent = selectedConfig.case.label;
+
+      document.getElementById('calc-wattage').textContent = `${totalWatts}W`;
+      document.getElementById('calc-psu').textContent = recPsu;
+      document.getElementById('calc-price').textContent = formatINR(totalPrice);
+
+      document.getElementById('perf-1440p-val').textContent = `${p1440}%`;
+      document.getElementById('perf-1440p-bar').style.width = `${p1440}%`;
+      document.getElementById('perf-4k-val').textContent = `${p4k}%`;
+      document.getElementById('perf-4k-bar').style.width = `${p4k}%`;
+    }
+
+    document.getElementById('add-custom-btn').addEventListener('click', () => {
+      const items = Object.values(selectedConfig);
+      const totalPrice = items.reduce((sum, i) => sum + i.price, BASE_BUILD_FEE);
+      const customName = `CUSTOM RIG (${selectedConfig.gpu.label})`;
+      addToCart('custom-' + Date.now(), customName, totalPrice, 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=400&q=70');
+    });
+
+    // ---------- Benchmarks ----------
+    function renderBenchmarks() {
+      const data = BENCHMARKS[currentGame];
+      const rows = data[currentRes];
+      document.getElementById('bench-title').textContent = `${data.name} — ${currentRes.toUpperCase()} Ultra`;
+
+      document.getElementById('bench-bars').innerHTML = rows.map((r, i) => {
+        const pct = Math.round((r.fps / r.max) * 100);
+        const barColor = i === rows.length - 1 ? 'bg-accent' : 'bg-zinc-300';
+        return `
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-2">
+              <span class="text-zinc-300">${r.tier}</span>
+              <span class="font-semibold text-white">${r.fps} <span class="text-muted">FPS</span></span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-obsidian border border-hairline overflow-hidden">
+              <div class="bar-fill h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.game-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.game-tab').forEach(t => {
+          t.classList.remove('border-accent', 'bg-carbon');
+          t.classList.add('border-hairline', 'bg-carbon/50');
+        });
+        tab.classList.add('border-accent', 'bg-carbon');
+        tab.classList.remove('border-hairline', 'bg-carbon/50');
+        currentGame = tab.dataset.game;
+        renderBenchmarks();
+      });
+    });
+
+    document.querySelectorAll('.res-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.res-btn').forEach(b => {
+          b.classList.remove('bg-accent', 'text-obsidian');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-accent', 'text-obsidian');
+        btn.classList.remove('text-zinc-400');
+        currentRes = btn.dataset.res;
+        renderBenchmarks();
+      });
+    });
+
+    // ---------- Cart Drawer ----------
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartPanel = document.getElementById('cart-panel');
+
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => cartPanel.classList.remove('translate-x-full'));
+    }
+    function closeCart() {
+      cartPanel.classList.add('translate-x-full');
+      setTimeout(() => cartBackdrop.classList.add('hidden'), 320);
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) closeCart(); });
+
+    function addToCart(id, name, price, img) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, img, qty: 1 });
+      }
+      renderCart();
+      showToast(`${name} added to cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted">Your cart is empty</p>
+            <p class="text-sm text-zinc-500 mt-2">Select a signature system or configure a custom rig.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-xl bg-carbon border border-hairline flex gap-3 items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-obsidian" />
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-white truncate">${item.name}</p>
+            <p class="font-mono text-xs text-accent mt-0.5">${formatINR(item.price)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-obsidian border border-hairline text-xs text-white hover:border-accent">-</button>
+              <span class="font-mono text-xs w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-obsidian border border-hairline text-xs text-white hover:border-accent">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Add a PC build to your cart first');
+        return;
+      }
+      cart = [];
+      renderCart();
+      closeCart();
+      showToast('Order inquiry received! Our engineer will contact you shortly.');
+    });
+
+    // ---------- Consultation Form ----------
+    document.getElementById('consult-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Consultation request submitted! Expect a reply within 24 hours.');
+    });
+
+    // ---------- Mobile Menu ----------
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // ---------- Scroll Reveal ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ---------- Initialize ----------
+    renderSystems('all');
+    ['cpu', 'gpu', 'ram', 'ssd', 'case'].forEach(renderConfigGroup);
+    updateConfigSummary();
+    renderBenchmarks();
+    renderCart();
+  </script>
+</body>
+</html>
